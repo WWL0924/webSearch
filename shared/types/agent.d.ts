@@ -24,6 +24,7 @@ export type AgentErrorCode =
   // Tool 错误
   | 'TOOL_NOT_FOUND' //查找工具时找不到
   | 'TOOL_EXECUTION_FAILED' //调用工具时 执行错误
+  | 'TOOL_CALL_LIMIT' //工具调用次数达到上限或重复调用
 
   // RAG 错误
   | 'RETRIEVAL_FAILED' //检索失败

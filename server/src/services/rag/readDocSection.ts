@@ -6,6 +6,9 @@ import { DOCS_DIR } from '../../config/paths.js'
 import { AgentError } from '../../agent/errors.js'
 import { type readDocSectionInputType, type readDocSectionOutputType, readDocSectionOutputSchema } from '../../schemas/read.schema.js'
 
+const MAX_SECTION_CHARS = 4000//返回长度
+const TRUNCATION_NOTICE = '\n\n[章节内容超过长度上限，后续内容已省略；若信息不足，请读取更具体的子章节。]'
+
 
 type MarkdownHeading = {
   level: number
@@ -99,6 +102,40 @@ function findMarkdownSection(
   return sectionLines.join('\n').trim()
 }
 
+function limitSectionContent(content: string) {
+  if (content.length <= MAX_SECTION_CHARS) {
+    return { content, truncated: false }
+  }
+
+  const contentLimit = MAX_SECTION_CHARS - TRUNCATION_NOTICE.length
+  let cutAt = content.lastIndexOf('\n\n', contentLimit)
+  if (cutAt < contentLimit / 2) {
+    cutAt = content.lastIndexOf('\n', contentLimit)
+  }
+  if (cutAt <= 0) {
+    cutAt = contentLimit
+  }
+
+  let limitedContent = content.slice(0, cutAt).trimEnd()
+  const lines = limitedContent.split('\n')
+  let codeFenceOpen = false
+  let codeFenceStart = -1
+  lines.forEach((line, index) => {
+    if (line.trimStart().startsWith('```')) {
+      codeFenceOpen = !codeFenceOpen
+      if (codeFenceOpen) codeFenceStart = index
+    }
+  })
+  if (codeFenceOpen && codeFenceStart >= 0) {
+    limitedContent = lines.slice(0, codeFenceStart).join('\n').trimEnd()
+  }
+
+  return {
+    content: `${limitedContent}${TRUNCATION_NOTICE}`,
+    truncated: true
+  }
+}
+
 
 function readDocSection(readDocSectionInput: readDocSectionInputType): readDocSectionOutputType {
   const { filePath, section } = readDocSectionInput
@@ -135,7 +172,17 @@ function readDocSection(readDocSectionInput: readDocSectionInputType): readDocSe
   if (sectionContent === null) {
     throw new AgentError('DOCUMENT_SECTION_NOT_FOUND', `未找到章节：${section}`, false)
   }
-  const res = { content: sectionContent, filePath, section: section || null }
+
+  const limitedSection = limitSectionContent(sectionContent)
+  const res = {
+    content: limitedSection.content,
+    filePath,
+    section: section || null,
+    truncated: limitedSection.truncated
+  }
+  console.log('readDocSection返回长度', section, res.content.length, '是否截断', res.truncated)
+
+
   return readDocSectionOutputSchema.parse(res)
 }
 

@@ -6,7 +6,7 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { aiSchema } from '../../schemas/ai.schema.js'
 import { chunkSchema } from '../../schemas/chunk.schema.js'
-import { readDocSectionInputSchema, readDocSectionOutputSchema } from '../../schemas/read.schema.js'
+import { agentReadDocSectionInputSchema, readDocSectionInputSchema, readDocSectionOutputSchema } from '../../schemas/read.schema.js'
 import { Report, createMarkdownInputSchema, createMarkdownOutputSchema } from '../../schemas/report.shcema.js'
 import { ragSearchOutputSchema } from '../../schemas/search.schema.js'
 
@@ -72,8 +72,17 @@ test('读取文档请求拒绝缺少路径和错误章节类型', () => {
   assert.equal(readDocSectionInputSchema.safeParse({ filePath: 'react/test.md', section: 123 }).success, false)
 })
 
+test('Agent 读取文档必须提供非空章节', () => {
+  assert.equal(agentReadDocSectionInputSchema.safeParse({ filePath: 'react/test.md' }).success, false)
+  assert.equal(agentReadDocSectionInputSchema.safeParse({ filePath: 'react/test.md', section: '   ' }).success, false)
+  assert.deepEqual(agentReadDocSectionInputSchema.parse({ filePath: 'react/test.md', section: ' 用法 ' }), {
+    filePath: 'react/test.md',
+    section: '用法'
+  })
+})
+
 test('读取文档输出允许 section 为 null，但不允许省略', () => {
-  const output = { content: '正文', filePath: 'react/test.md' }
+  const output = { content: '正文', filePath: 'react/test.md', truncated: false }
   assert.equal(readDocSectionOutputSchema.safeParse({ ...output, section: null }).success, true)
   assert.equal(readDocSectionOutputSchema.safeParse(output).success, false)
 })

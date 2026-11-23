@@ -74,7 +74,7 @@ test('真实读取工具失败时记录日志并返回错误 ToolMessage', async
   const result = await new ToolNode([readTool]).invoke({
     messages: [new AIMessage({
       content: '',
-      tool_calls: [{ name: 'readDocSection', args: { filePath: '../outside.md' }, id: 'read-call' }],
+      tool_calls: [{ name: 'readDocSection', args: { filePath: '../outside.md', section: '用法' }, id: 'read-call' }],
     })],
   })
 
@@ -83,6 +83,28 @@ test('真实读取工具失败时记录日志并返回错误 ToolMessage', async
   assert.equal(result.messages[0].tool_call_id, 'read-call')
   assert.equal(result.messages[0].status, 'error')
   assert.equal(toToolErrorEvent(result.messages[0]).code, 'INVALID_INPUT')
+})
+
+test('Agent 读取工具拒绝省略或留空章节，并允许读取指定章节', async () => {
+  const node = new ToolNode([readTool])
+  const invoke = (args: Record<string, unknown>) => node.invoke({
+    messages: [new AIMessage({
+      content: '',
+      tool_calls: [{ name: 'readDocSection', args, id: 'read-call' }],
+    })],
+  })
+  const [missing, blank, valid] = await Promise.all([
+    invoke({ filePath: 'test/test.md' }),
+    invoke({ filePath: 'test/test.md', section: '   ' }),
+    invoke({ filePath: 'test/test.md', section: 'useState' }),
+  ])
+
+  assert.equal(missing.messages[0].status, 'error')
+  assert.equal(blank.messages[0].status, 'error')
+  assert.match(missing.messages[0].content as string, /section/)
+  assert.match(blank.messages[0].content as string, /section/)
+  assert.equal(valid.messages[0].status, 'success')
+  assert.match(valid.messages[0].content as string, /useState/)
 })
 
 test('工具参数校验失败和未知工具仍由框架处理,文本错误可以转换为前端事件', async () => {

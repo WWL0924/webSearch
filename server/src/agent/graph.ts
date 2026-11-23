@@ -18,8 +18,8 @@ const limitToken = 12000
 
 // 初始化模型，绑定工具
 const baseModel = new ChatOpenAI({
-  model: "qwen3.8-flash",
-  //"deepseek-v4.1-flash"
+  // model: "qwen3.8-flash",
+  model: 'deepseek-v4.1-flash',
   temperature: 0, //控制模型输出的随机性
   apiKey: env.DASHSCOPE_API_KEY,
   // apiKey: '123',
@@ -75,6 +75,7 @@ const LLMNode = async (state: typeof AgentState.State, config: RunnableConfig) =
     console.log('模型输入估算 token 数', estimatedTokens)
 
     if (estimatedTokens > limitToken) {
+      console.log('超额')
       //历史压缩
       //每轮工具交互从模型发起工具调用开始
       const roundStart = messages.flatMap((message, index) =>
@@ -103,7 +104,7 @@ const LLMNode = async (state: typeof AgentState.State, config: RunnableConfig) =
 
     //保留任务要求和最新完整工具轮次后仍超限,停止请求,避免继续发送超预算输入
     if (estimatedTokens > limitToken) {
-      throw new AgentError('CONTEXT_LIMIT_EXCEEDED', '模型输入仍超过预算，请缩小问题范围或减少读取的资料', false)
+      throw new AgentError('CONTEXT_LIMIT_EXCEEDED', '本次问题涉及内容较多，单次分析超出容量。请拆成几个小问题分别提问，或缩小技术范围后重试。', false)
     }
 
     config.signal?.throwIfAborted()

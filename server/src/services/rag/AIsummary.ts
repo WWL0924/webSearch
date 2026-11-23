@@ -62,8 +62,8 @@ ${codeArr.length > 0 ? `# 相关代码示例\n${codeArr.join('\n\n')}\n` : ''}
   //你让 AI用流式方式把模型结果返回给Node服务
   const response = await client.responses.create({
     //模型
-    model: 'qwen3.8-flash',
-    //deepseek-v4.1-flash
+    // model: 'qwen3.8-flash',
+    model: 'deepseek-v4.1-flash',
     input: prompt,
     //开启流式传输
     stream: true

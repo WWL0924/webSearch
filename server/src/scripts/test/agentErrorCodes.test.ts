@@ -43,6 +43,17 @@ test('章节标题匹配不区分大小写', () => {
   assert.match(result.content, /useState 用于给函数组件添加状态/)
 })
 
+test('较长章节按字符上限截断并明确标记', () => {
+  const result = readDocSection({
+    filePath: 'react/react/useEffect.md',
+    section: '指定响应式依赖项 {/*specifying-reactive-dependencies*/}'
+  })
+
+  assert.equal(result.truncated, true)
+  assert.ok(result.content.length <= 4000)
+  assert.match(result.content, /后续内容已省略/)
+})
+
 
 
 
