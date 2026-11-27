@@ -1,0 +1,43 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta http-equiv="X-UA-Compatible" content="ie=edge" />
+<title>Markmap</title>
+<style>
+* {
+  margin: 0;
+  padding: 0;
+}
+html {
+  font-family: ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji',
+    'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+}
+#mindmap {
+  display: block;
+  width: 100vw;
+  height: 100vh;
+}
+.markmap-dark {
+  background: #27272a;
+  color: white;
+}
+</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.11.1/styles/default.min.css">
+</head>
+<body>
+<svg id="mindmap"></svg>
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script><script src="https://cdn.jsdelivr.net/npm/markmap-view@0.18.12/dist/browser/index.js"></script><script>((getMarkmap, getOptions, root2, jsonOptions) => {
+              const markmap = getMarkmap();
+              window.mm = markmap.Markmap.create(
+                "svg#mindmap",
+                (getOptions || markmap.deriveOptions)(jsonOptions),
+                root2
+              );
+              if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
+                document.documentElement.classList.add("markmap-dark");
+              }
+            })(() => window.markmap,null,{"content":"React &#x5e38;&#x7528; Hooks &#x4f7f;&#x7528;&#x8981;&#x70b9;&#x62a5;&#x544a;","children":[{"content":"&#x7528;&#x6237;&#x4efb;&#x52a1;","children":[],"payload":{"tag":"h2","lines":"3,4"}},{"content":"&#x7ed3;&#x8bba;","children":[],"payload":{"tag":"h2","lines":"6,7"}},{"content":"&#x5206;&#x6790;","children":[],"payload":{"tag":"h2","lines":"9,10"}},{"content":"&#x76f8;&#x5173;&#x4ee3;&#x7801;","children":[{"content":"React &#x5185;&#x7f6e; Hook","children":[{"content":"<pre data-lines=\"17,26\"><code class=\"language-js\"><span class=\"hljs-keyword\">function</span> <span class=\"hljs-title function_\">ChatRoom</span>(<span class=\"hljs-params\">{ roomId }</span>) {\n  <span class=\"hljs-title function_\">useEffect</span>(<span class=\"hljs-function\">() =&gt;</span> {\n    <span class=\"hljs-keyword\">const</span> connection = <span class=\"hljs-title function_\">createConnection</span>(roomId);\n    connection.<span class=\"hljs-title function_\">connect</span>();\n    <span class=\"hljs-keyword\">return</span> <span class=\"hljs-function\">() =&gt;</span> connection.<span class=\"hljs-title function_\">disconnect</span>();\n  }, [roomId]);\n  <span class=\"hljs-comment\">// ...</span>\n</code></pre>","children":[],"payload":{"tag":"pre","lines":"17,26"}}],"payload":{"tag":"h3","lines":"13,14"}},{"content":"useActionState","children":[{"content":"<pre data-lines=\"31,34\"><code class=\"language-js\"><span class=\"hljs-keyword\">const</span> [state, dispatchAction, isPending] = <span class=\"hljs-title function_\">useActionState</span>(reducerAction, initialState, permalink?);\n</code></pre>","children":[],"payload":{"tag":"pre","lines":"31,34"}}],"payload":{"tag":"h3","lines":"27,28"}},{"content":"useContext","children":[{"content":"<pre data-lines=\"39,42\"><code class=\"language-js\"><span class=\"hljs-keyword\">const</span> value = <span class=\"hljs-title function_\">useContext</span>(<span class=\"hljs-title class_\">SomeContext</span>)\n</code></pre>","children":[],"payload":{"tag":"pre","lines":"39,42"}}],"payload":{"tag":"h3","lines":"35,36"}},{"content":"React &#x5185;&#x7f6e; Hook","children":[{"content":"<pre data-lines=\"47,52\"><code class=\"language-js\"><span class=\"hljs-keyword\">function</span> <span class=\"hljs-title function_\">Form</span>(<span class=\"hljs-params\"></span>) {\n  <span class=\"hljs-keyword\">const</span> inputRef = <span class=\"hljs-title function_\">useRef</span>(<span class=\"hljs-literal\">null</span>);\n  <span class=\"hljs-comment\">// ...</span>\n</code></pre>","children":[],"payload":{"tag":"pre","lines":"47,52"}}],"payload":{"tag":"h3","lines":"43,44"}},{"content":"React &#x5185;&#x7f6e; Hook","children":[{"content":"<pre data-lines=\"57,62\"><code class=\"language-js\"><span class=\"hljs-keyword\">function</span> <span class=\"hljs-title function_\">TodoList</span>(<span class=\"hljs-params\">{ todos, tab, theme }</span>) {\n  <span class=\"hljs-keyword\">const</span> visibleTodos = <span class=\"hljs-title function_\">useMemo</span>(<span class=\"hljs-function\">() =&gt;</span> <span class=\"hljs-title function_\">filterTodos</span>(todos, tab), [todos, tab]);\n  <span class=\"hljs-comment\">// ...</span>\n</code></pre>","children":[],"payload":{"tag":"pre","lines":"57,62"}}],"payload":{"tag":"h3","lines":"53,54"}},{"content":"useCallback","children":[{"content":"<pre data-lines=\"67,70\"><code class=\"language-js\"><span class=\"hljs-keyword\">const</span> cachedFn = <span class=\"hljs-title function_\">useCallback</span>(fn, dependencies)\n</code></pre>","children":[],"payload":{"tag":"pre","lines":"67,70"}}],"payload":{"tag":"h3","lines":"63,64"}}],"payload":{"tag":"h2","lines":"12,13"}},{"content":"&#x53c2;&#x8003;&#x8d44;&#x6599;","children":[{"content":"<pre data-lines=\"108,117\"><code class=\"language-js\"><span class=\"hljs-keyword\">function</span> <span class=\"hljs-title function_\">ChatRoom</span>(<span class=\"hljs-params\">{ roomId }</span>) {\n  <span class=\"hljs-title function_\">useEffect</span>(<span class=\"hljs-function\">() =&gt;</span> {\n    <span class=\"hljs-keyword\">const</span> connection = <span class=\"hljs-title function_\">createConnection</span>(roomId);\n    connection.<span class=\"hljs-title function_\">connect</span>();\n    <span class=\"hljs-keyword\">return</span> <span class=\"hljs-function\">() =&gt;</span> connection.<span class=\"hljs-title function_\">disconnect</span>();\n  }, [roomId]);\n  <span class=\"hljs-comment\">// ...</span>\n</code></pre>","children":[],"payload":{"tag":"pre","lines":"108,117"}}],"payload":{"tag":"h2","lines":"71,72"}}],"payload":{"tag":"h1","lines":"0,1"}},null)</script>
+</body>
+</html>

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { ChatOpenAI } from '@langchain/openai'
-import { Responses } from 'openai/resources/responses/responses'
+import { Completions } from 'openai/resources/chat/completions/completions'
 import { AgentError } from '../../agent/errors'
 import { createToolErrorMessage, toToolErrorEvent } from '../../agent/toolErrors'
 import readDocSection from '../../services/rag/readDocSection'
@@ -97,7 +97,7 @@ test('模型错误经过完整 Agent 图后仍保留分类、重试标记和原�
 test('报告区分无效 JSON、字段错误和超出大小上限，合法报告仍可解析', async t => {
   process.env.DASHSCOPE_API_KEY ||= 'test-key-no-network'
   let outputText = ''
-  t.mock.method(Responses.prototype, 'create', async () => ({ output_text: outputText }))
+  t.mock.method(Completions.prototype, 'create', async () => ({ choices: [{ message: { content: outputText } }] }))
   t.mock.method(console, 'log', () => { })
   const { default: reportData } = await import('../../services/rag/reportData')
   const { default: createMarkdown } = await import('../../services/rag/createMarkdown')

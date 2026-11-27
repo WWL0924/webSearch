@@ -1,5 +1,6 @@
-import { Button, Card, Space, Steps, Tag } from 'antd'
+import { Button, Space, Steps, Tag } from 'antd'
 import type { eventsType } from '../../types/agent'
+import './style.css'
 
 type AgentProcessProps = {
   current: 0 | 1 | 2 | 3 | 4,
@@ -34,7 +35,7 @@ function AgentProgress(
     if (stepEvents.length === 0) return fallback
 
     return stepEvents.map((event, index) => (
-      <div key={`${step}-${index}`} style={{ marginBlock: 8 }}>
+      <div className="progress-event" key={`${step}-${index}`}>
         <Tag color={event.type === 'error' || event.type === 'tool_error' ? 'error' : 'blue'}>
           {/* 取出type对应的中文名称显示 */}
           {eventLabels[event.type]}
@@ -65,7 +66,7 @@ function AgentProgress(
         }
         {/* toolCall不为空时渲染 */}
         {event.toolCall.length > 0 && <span>{event.toolCall.join('、')}</span>}
-        <div style={{ whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' }}>
+        <div className="progress-event-content">
           {event.content}
         </div>
 
@@ -90,15 +91,13 @@ function AgentProgress(
   }
 
   return (
-    <Card
-      title="Agent 执行流程"
-      extra={
+    <div className="progress-panel">
+      <div className="progress-panel-head">
+        <div><span className="content-eyebrow">AGENT ACTIVITY</span><h2>Agent 执行流程</h2></div>
         <Tag color={hasError ? 'error' : isDone ? 'success' : 'default'}>
           {hasError ? '执行失败' : isDone ? '已完成' : events.length > 0 ? '执行中' : '等待搜索'}
         </Tag>
-      }
-      style={{ width: '100%', marginBlock: 16, textAlign: 'left' }}
-    >
+      </div>
       {/* 当前为静态展示，后续自行接入步骤数据和执行状态 */}
       {/* 步骤内容已接入 events，current 负责标记当前阶段。 */}
       <Steps
@@ -130,7 +129,7 @@ function AgentProgress(
 
         ]}
       />
-    </Card>
+    </div>
   )
 }
 

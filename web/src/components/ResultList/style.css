@@ -1,0 +1,25 @@
+.result-group { padding: 0; }
+.result-group + .result-group { margin-top: 35px; }
+.result-group-head { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 15px 0; border-top: 2px solid var(--ink); border-bottom: 1px solid var(--line); }
+.result-group-head h2 { margin: 0; font-size: 18px; line-height: 1.4; }
+.result-group-head > span { flex: 0 0 auto; color: var(--muted); font-size: 12px; }
+.result-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 34px; }
+.result-item { position: relative; min-width: 0; padding: 21px 0 24px; border-bottom: 1px solid var(--line); transition: padding-left .2s ease, border-color .2s ease; }
+.result-item:hover { padding-left: 8px; border-color: var(--accent-dark); }
+.result-item-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.result-index { color: var(--accent-dark); font: 700 20px/1 Georgia, serif; }
+.result-kind { color: var(--muted); font-size: 10px; font-weight: 700; }
+.result-item h3 { margin: 11px 0 13px; color: var(--ink); font-size: 16px; line-height: 1.45; overflow-wrap: anywhere; }
+.result-meta { display: grid; gap: 7px; margin: 0; }
+.result-meta > div { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 8px; font-size: 12px; line-height: 1.6; }
+.result-meta dt { color: var(--muted); }
+.result-meta dd { min-width: 0; margin: 0; overflow-wrap: anywhere; }
+.result-meta a { text-decoration-color: #b5cae1; text-underline-offset: 3px; }
+.result-excerpt { margin-top: 15px; padding: 13px 15px; background: #f0f3f6; border-left: 2px solid #c5d2df; }
+.result-excerpt > span { display: block; margin-bottom: 5px; color: var(--muted); font-size: 11px; font-weight: 700; }
+.result-excerpt p { margin: 0; color: #34465a; font-size: 12px; line-height: 1.75; white-space: pre-wrap; overflow-wrap: anywhere; }
+.code-result { max-width: 100%; overflow-x: auto; margin: 5px 0 0; padding: 12px; background: #e8edf4; border: 1px solid var(--line); }
+.code-result code { white-space: pre; font-size: 11px; }
+.results-empty { min-height: 110px; display: flex; align-items: center; color: var(--muted); font-size: 13px; }
+@media (max-width: 700px) { .result-grid { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .result-item { transition: none; } }

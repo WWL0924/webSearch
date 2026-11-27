@@ -1,5 +1,5 @@
-import { Card } from 'antd'
 import ReactMarkdown from 'react-markdown';
+import './style.css'
 
 type SummaryPanelProps = {
   data: string
@@ -7,12 +7,16 @@ type SummaryPanelProps = {
 
 function SummaryPanel({ data }: SummaryPanelProps) {
   return (
-    <Card
-      title="ai总结结果"
-      style={{ width: 1000 }}
-    >
-      <ReactMarkdown>{data}</ReactMarkdown>
-    </Card>
+    <article className="summary-panel" aria-labelledby="summary-title">
+      <div className="summary-head">
+        <div>
+          <span className="content-eyebrow">SYNTHESIZED ANSWER</span>
+          <h2 id="summary-title">AI 总结结果</h2>
+        </div>
+        <span className="summary-mark" aria-hidden="true">✳</span>
+      </div>
+      <div className="summary-content"><ReactMarkdown>{data}</ReactMarkdown></div>
+    </article>
   )
 }
 

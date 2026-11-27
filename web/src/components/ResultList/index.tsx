@@ -1,5 +1,5 @@
-import { Card } from 'antd'
 import ChunkCard from './ChunkCard'
+import './style.css'
 import type { ragResultItemType, ragCodeResultItemType } from '../../types/search'
 
 interface ResultListProps {
@@ -10,33 +10,30 @@ interface ResultListProps {
 function ResultList({ textResults, codeResults }: ResultListProps) {
   return (
     <>
-      <Card
-        title="向量数据库检索结果"
-        style={{ width: '100%', maxWidth: 1200 }}
-      >
-        {
-          textResults.length === 0
-            ? <span>当前知识库没有相关资料</span>
-            : textResults.map((item, index) => (
+      <div className="result-group">
+        <div className="result-group-head"><h2>向量数据库检索结果</h2><span>{textResults.length} 条</span></div>
+        {textResults.length === 0
+          ? <div className="results-empty">当前知识库没有相关资料</div>
+          : <div className="result-grid">{textResults.map((item, index) => (
               <ChunkCard
                 Chunk={item}
                 index={index}
                 key={`${item.sourceUrl}-${index}`}
               />
-            ))
-        }
-      </Card>
+            ))}</div>}
+      </div>
       {codeResults.length > 0 && (
-        <Card title="相关代码示例" style={{ width: '100%', maxWidth: 1200, marginTop: 16 }}>
-          {codeResults.map((item, index) => (
+        <div className="result-group code-group">
+          <div className="result-group-head"><h2>相关代码示例</h2><span>{codeResults.length} 条</span></div>
+          <div className="result-grid">{codeResults.map((item, index) => (
             <ChunkCard
               Chunk={item}
               index={index}
               key={`${item.sourceUrl}-${index}`}
               isCode
             />
-          ))}
-        </Card>
+          ))}</div>
+        </div>
       )}
     </>
   )

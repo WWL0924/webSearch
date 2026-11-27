@@ -8,7 +8,7 @@ import type { ragSearchOutputType } from '../../../server/src/schemas/search.sch
 import type { AgentStreamEvent } from '../../../shared/types/agent'
 import type { eventsType } from '../types/agent'
 
-import { Checkbox, Radio, Select } from 'antd'
+import { Checkbox, ConfigProvider, Radio, Select } from 'antd'
 import AgentProgress from '../components/AgentProgress'
 import { ClientError } from '../errors/ClientError'
 import { agentStreamEventSchema } from '../schemas/agent.schema'
@@ -614,43 +614,112 @@ function App() {
   }
 
   return (
-    <>
-      <SearchForm word={word} onSearch={handleSearch} loading={loading} />
-      {/* 选择来源组件 */}
-      <Select
-        mode="multiple"
-        options={selectiOptions}
-        onChange={handleSourceChange}
-      />
-      <Checkbox checked={ismd} onChange={e => setIsmd(e.target.checked)}>
-        生成 Markdown 报告
-      </Checkbox>
-      {ismd && <Radio.Group value={isMap} onChange={e => setIsMap(e.target.value)}>
-        <Radio value="true">生成思维导图</Radio>
-        <Radio value="false">不生成</Radio>
-        <Radio value="auto">自动判断</Radio>
-      </Radio.Group>}
-      {/* agent流程组件 */}
-      <AgentProgress
-        current={current}
-        events={events}
-        content={content}
-        toolCall={tooCall}
-        loading={loading}
-        onRetry={() => {
-          const req = lastSearchRef.current
-          if (req) {
-            handleSearch(req.keyword, req)
-          }
-        }}
+    <ConfigProvider theme={{ token: { colorPrimary: '#315f91', borderRadius: 4, fontFamily: "'Segoe UI', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" } }}>
+      <div className="app-shell">
+        <header className="site-header">
+          <div className="brand">
+            <span className="brand-mark" aria-hidden="true">W<span>·</span></span>
+            <div className="brand-copy">
+              <strong>WebSearch</strong>
+              <span>知识检索工作台</span>
+            </div>
+          </div>
+          <div className="header-meta">
+            <span className="header-caption">DOCUMENT INTELLIGENCE</span>
+            <span className="header-status"><span className="status-dot" /> {loading ? '正在检索' : events.at(-1)?.type === 'done' ? '检索完成' : events.at(-1)?.type === 'error' ? '检索失败' : '准备就绪'}</span>
+          </div>
+        </header>
 
-      ></AgentProgress>
-      {/* 显示搜索结果前五条 */}
-      <ResultList textResults={textResults} codeResults={codeResults} />
+        <main className="workspace">
+          <div className="workspace-intro">
+            <section className="intro" aria-labelledby="page-title">
+              <div className="eyebrow"><span className="eyebrow-dot" /> RESEARCH WORKSPACE <span className="eyebrow-index">/ 01</span></div>
+              <h1 id="page-title">知识检索<span>工作台</span></h1>
+              <p>{word ? `当前问题：${word}` : '尚未提交检索问题'}</p>
+            </section>
+            <div className="workspace-metrics" aria-label="本次检索概览">
+              <div><span>检索来源</span><strong>{selectedSources.length || '—'}</strong></div>
+              <div><span>文档片段</span><strong>{textResults.filter(item => item.source || item.sourceUrl).length || '—'}</strong></div>
+              <div><span>代码示例</span><strong>{codeResults.length || '—'}</strong></div>
+            </div>
+          </div>
 
-      {/* 显示ai总结文本 */}
-      <SummaryPanel data={data} />
-    </>
+          <div className="workspace-layout">
+            <div className="primary-column">
+              <section className="query-panel" aria-labelledby="query-title">
+                <div className="section-heading">
+                  <div>
+                    <span className="section-kicker">01 / 开始检索</span>
+                    <h2 id="query-title">提出你的问题</h2>
+                  </div>
+                  <span className="section-note">在知识库中查找并整理答案</span>
+                </div>
+                <div className="search-control">
+                  <SearchForm word={word} onSearch={handleSearch} loading={loading} />
+                </div>
+                <div className="query-options">
+                  <div className="source-control">
+                    <label id="source-label">检索来源</label>
+                    {/* 选择来源组件 */}
+                    <Select
+                      aria-labelledby="source-label"
+                      mode="multiple"
+                      options={selectiOptions}
+                      onChange={handleSourceChange}
+                      placeholder="选择文档来源"
+                    />
+                  </div>
+                  <div className="report-control">
+                    <span className="option-label">输出选项</span>
+                    <Checkbox checked={ismd} onChange={e => setIsmd(e.target.checked)}>
+                      生成 Markdown 报告
+                    </Checkbox>
+                  </div>
+                </div>
+                {ismd && <div className="map-control">
+                  <span className="option-label">思维导图</span>
+                  <Radio.Group value={isMap} onChange={e => setIsMap(e.target.value)}>
+                    <Radio value="true">生成思维导图</Radio>
+                    <Radio value="false">不生成</Radio>
+                    <Radio value="auto">自动判断</Radio>
+                  </Radio.Group>
+                </div>}
+              </section>
+
+              <section className="answer-area" aria-label="AI 总结">
+                <div className="area-heading"><span className="section-kicker">02 / 智能整理</span><span className="area-rule" /><span className="area-side-note">ANSWER</span></div>
+                {/* 显示ai总结文本 */}
+                <SummaryPanel data={data} />
+              </section>
+            </div>
+            <aside className="progress-area" aria-label="执行流程">
+              <div className="area-heading"><span className="section-kicker">实时进度</span><span className="area-rule" /><span className="area-side-note">LIVE</span></div>
+              {/* agent流程组件 */}
+              <AgentProgress
+                current={current}
+                events={events}
+                content={content}
+                toolCall={tooCall}
+                loading={loading}
+                onRetry={() => {
+                  const req = lastSearchRef.current
+                  if (req) {
+                    handleSearch(req.keyword, req)
+                  }
+                }}
+              ></AgentProgress>
+            </aside>
+          </div>
+
+          <section className="results-area" aria-label="检索结果">
+            <div className="area-heading"><span className="section-kicker">03 / 来源与证据</span><span className="area-rule" /><span className="area-side-note">SOURCES</span></div>
+            {/* 显示搜索结果前五条 */}
+            <ResultList textResults={textResults} codeResults={codeResults} />
+          </section>
+        </main>
+        <footer className="site-footer"><span>WEBSEARCH / KNOWLEDGE DESK</span><span>让每个答案都有据可循</span></footer>
+      </div>
+    </ConfigProvider>
   )
 
 }

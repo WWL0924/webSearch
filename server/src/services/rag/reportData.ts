@@ -45,18 +45,18 @@ ${contentArr.join('\n\n--- 上下文片段分隔线 ---\n\n')}
   "title": "简短的报告标题",
   "task": "用户原始问题",
   "conclusion": "报告结论",
-  "analysis": "结论依据和分析",
+  "analysis": "结论依据和分析"
 }
 `
 
-  const res = await client.responses.create({
+  const res = await client.chat.completions.create({
     //模型
-    model: 'qwen3.8-flash',
-    input: prompt,
+    model: 'deepseek-v4.1-flash',
+    messages: [{ role: 'user', content: prompt }],
   }, { signal })
   let res1: Record<string, unknown>
   try {
-    const parsed: unknown = JSON.parse(res.output_text)
+    const parsed: unknown = JSON.parse(res.choices[0]?.message.content ?? '')
     if (typeof parsed !== 'object' || parsed === null || Array.isArray(parsed)) {
       throw new Error('报告内容必须是 JSON 对象')
     }

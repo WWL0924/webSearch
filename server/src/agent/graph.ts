@@ -14,7 +14,7 @@ import { AgentError } from "./errors";
 import { getRetryable } from "@langchain/core/errors";
 
 //模型实际输入数
-const limitToken = 12000
+const limitToken = 16000
 
 // 初始化模型，绑定工具
 const baseModel = new ChatOpenAI({

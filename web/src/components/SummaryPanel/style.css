@@ -1,0 +1,17 @@
+.summary-panel { min-height: 260px; background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--accent-dark); }
+.summary-head { display: flex; align-items: start; justify-content: space-between; gap: 20px; padding: 25px 29px 20px; border-bottom: 1px solid var(--line); }
+.summary-head h2 { margin: 7px 0 0; font-size: 20px; line-height: 1.35; }
+.summary-mark { color: var(--accent-dark); font-size: 23px; line-height: 1; }
+.summary-content { padding: 21px 29px 29px; color: var(--ink); font-size: 14px; line-height: 1.85; overflow-wrap: anywhere; }
+.summary-content > :first-child { margin-top: 0; }
+.summary-content > :last-child { margin-bottom: 0; }
+.summary-content p { margin: 0 0 13px; }
+.summary-content h1, .summary-content h2, .summary-content h3 { margin: 23px 0 9px; font-size: 17px; line-height: 1.4; }
+.summary-content ul, .summary-content ol { padding-left: 21px; }
+.summary-content li { margin-bottom: 5px; }
+.summary-content blockquote { margin: 16px 0; padding-left: 16px; border-left: 2px solid var(--accent); color: var(--muted); }
+.summary-content pre { max-width: 100%; overflow-x: auto; padding: 15px; background: var(--code-bg); border: 1px solid var(--line); }
+.summary-content :not(pre) > code { padding: 2px 4px; background: var(--code-bg); }
+.summary-content table { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; }
+.summary-content th, .summary-content td { padding: 8px 10px; border: 1px solid var(--line); text-align: left; }
+@media (max-width: 600px) { .summary-head { padding: 21px 19px 18px; } .summary-content { padding: 18px 19px 22px; } }
