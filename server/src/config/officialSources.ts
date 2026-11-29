@@ -103,6 +103,19 @@ const officialSources: officialSourcesType[] = [
     baseUrl: 'https://kubernetes.io',
     urlPrefix: '/zh-cn/docs/concepts'
   },
+  {
+    // TypeScript 官方中文内容由微软官方本地化仓库（TypeScript-Website-Localizations）发布
+    key: 'typescript',
+    name: 'TypeScript 中文文档',
+    aliases: ['typescript',
+      'tsconfig',
+      'tsc',
+      'tsx',
+      'ts-node',], //识别该来源的别名
+    source: 'data\\docs\\typescript',
+    baseUrl: 'https://www.typescriptlang.org',
+    urlPrefix: '/zh'
+  },
 ]
 
 export default officialSources
