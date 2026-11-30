@@ -21,22 +21,30 @@ async function clearExistingChunks() {
 
 async function indexDocs() {
   // 需要建立索引的官方文档目录
-  let rootDir1 = 'data\\docs\\react'
-  let rootDir2 = 'data\\docs\\vite'
+  const rootDirs = [
+    'data\\docs\\react',
+    'data\\docs\\vite',
+    'data\\docs\\mdn',
+    'data\\docs\\openai-agents-python',
+    'data\\docs\\openai-agents-js',
+    'data\\docs\\fastapi',
+    'data\\docs\\k8s',
+    'data\\docs\\typescript'
+  ]
 
   // 读取文档、清洗内容，并切成 chunks
-  const [chunks1, chunks2] = await Promise.all([
-    readAndChunkDocs(rootDir1),
-    readAndChunkDocs(rootDir2)
-  ])
+  const chunkGroups = await Promise.all(
+    rootDirs.map(rootDir => readAndChunkDocs(rootDir))
+  )
   console.log('1indexDocs------------切分完毕')
 
-  // 检查 vite 文档是否成功生成 chunks
-  console.log('vite chunks', chunks2.length)
-  console.log('react chunks', chunks1.length)
+  // 检查各来源是否成功生成 chunks
+  rootDirs.forEach((rootDir, index) => {
+    console.log(rootDir, chunkGroups[index]?.length)
+  })
 
   // 主检索库只存正文 chunk，代码块 chunk 存到独立 collection，按正文命中的章节关联检索
-  const allChunks = [...chunks1, ...chunks2]
+  const allChunks = chunkGroups.flat()
   const textChunks = allChunks.filter(chunk => chunk.metadata.type !== 'code')
   const codeChunks = allChunks.filter(chunk => chunk.metadata.type === 'code')
 
