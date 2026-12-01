@@ -1,0 +1,18 @@
+﻿{
+    "key":  "openapi",
+    "repo":  "OAI/OpenAPI-Specification",
+    "pages":  [
+                  {
+                      "localPath":  "versions/3.1.1.md",
+                      "originalUrl":  "https://raw.githubusercontent.com/OAI/OpenAPI-Specification/3.1.1/versions/3.1.1.md",
+                      "sourceUrl":  "https://raw.githubusercontent.com/OAI/OpenAPI-Specification/3.1.1/versions/3.1.1.md",
+                      "language":  "en",
+                      "version":  "3.1.1",
+                      "revision":  "3.1.1",
+                      "retrievedAt":  "2026-11-30",
+                      "sha256":  "a612d2b72d422925616b2cabfa7acc0419ffaaf4b0eb42bfb11dc9b804f92749",
+                      "license":  "Apache-2.0",
+                      "licenseUrl":  "https://raw.githubusercontent.com/OAI/OpenAPI-Specification/3.1.1/LICENSE"
+                  }
+              ]
+}

@@ -1,0 +1,66 @@
+﻿{
+    "key":  "playwright",
+    "repo":  "microsoft/playwright",
+    "pages":  [
+                  {
+                      "localPath":  "docs/src/intro-js.md",
+                      "originalUrl":  "https://raw.githubusercontent.com/microsoft/playwright/f1b88380ff01eeb677a8779caacbdd274aae819b/docs/src/intro-js.md",
+                      "sourceUrl":  "https://raw.githubusercontent.com/microsoft/playwright/f1b88380ff01eeb677a8779caacbdd274aae819b/docs/src/intro-js.md",
+                      "language":  "en",
+                      "version":  "commit f1b8838",
+                      "revision":  "f1b88380ff01eeb677a8779caacbdd274aae819b",
+                      "retrievedAt":  "2026-11-30",
+                      "sha256":  "4c932f4316b8791191e5a17404dae5c4b7dc1d38c0479883157264ddd91ff9ae",
+                      "license":  "Apache-2.0",
+                      "licenseUrl":  "https://raw.githubusercontent.com/microsoft/playwright/f1b88380ff01eeb677a8779caacbdd274aae819b/LICENSE"
+                  },
+                  {
+                      "localPath":  "docs/src/writing-tests-js.md",
+                      "originalUrl":  "https://raw.githubusercontent.com/microsoft/playwright/f1b88380ff01eeb677a8779caacbdd274aae819b/docs/src/writing-tests-js.md",
+                      "sourceUrl":  "https://raw.githubusercontent.com/microsoft/playwright/f1b88380ff01eeb677a8779caacbdd274aae819b/docs/src/writing-tests-js.md",
+                      "language":  "en",
+                      "version":  "commit f1b8838",
+                      "revision":  "f1b88380ff01eeb677a8779caacbdd274aae819b",
+                      "retrievedAt":  "2026-11-30",
+                      "sha256":  "31f6cb883de4d031b5717572e05c3bee6542625acc6aa5e9398fd51e259ad92c",
+                      "license":  "Apache-2.0",
+                      "licenseUrl":  "https://raw.githubusercontent.com/microsoft/playwright/f1b88380ff01eeb677a8779caacbdd274aae819b/LICENSE"
+                  },
+                  {
+                      "localPath":  "docs/src/locators.md",
+                      "originalUrl":  "https://raw.githubusercontent.com/microsoft/playwright/f1b88380ff01eeb677a8779caacbdd274aae819b/docs/src/locators.md",
+                      "sourceUrl":  "https://raw.githubusercontent.com/microsoft/playwright/f1b88380ff01eeb677a8779caacbdd274aae819b/docs/src/locators.md",
+                      "language":  "en",
+                      "version":  "commit f1b8838",
+                      "revision":  "f1b88380ff01eeb677a8779caacbdd274aae819b",
+                      "retrievedAt":  "2026-11-30",
+                      "sha256":  "ca8a0035dc87cf97385ff372b920da11c93abaffc3558f341a36ddb4f27dbae7",
+                      "license":  "Apache-2.0",
+                      "licenseUrl":  "https://raw.githubusercontent.com/microsoft/playwright/f1b88380ff01eeb677a8779caacbdd274aae819b/LICENSE"
+                  },
+                  {
+                      "localPath":  "docs/src/test-assertions-js.md",
+                      "originalUrl":  "https://raw.githubusercontent.com/microsoft/playwright/f1b88380ff01eeb677a8779caacbdd274aae819b/docs/src/test-assertions-js.md",
+                      "sourceUrl":  "https://raw.githubusercontent.com/microsoft/playwright/f1b88380ff01eeb677a8779caacbdd274aae819b/docs/src/test-assertions-js.md",
+                      "language":  "en",
+                      "version":  "commit f1b8838",
+                      "revision":  "f1b88380ff01eeb677a8779caacbdd274aae819b",
+                      "retrievedAt":  "2026-11-30",
+                      "sha256":  "8382d203062b407ffc157abdb5e0fe4e140b1caf8f36fb7d97c619c7e8ebdc2f",
+                      "license":  "Apache-2.0",
+                      "licenseUrl":  "https://raw.githubusercontent.com/microsoft/playwright/f1b88380ff01eeb677a8779caacbdd274aae819b/LICENSE"
+                  },
+                  {
+                      "localPath":  "docs/src/test-configuration-js.md",
+                      "originalUrl":  "https://raw.githubusercontent.com/microsoft/playwright/f1b88380ff01eeb677a8779caacbdd274aae819b/docs/src/test-configuration-js.md",
+                      "sourceUrl":  "https://raw.githubusercontent.com/microsoft/playwright/f1b88380ff01eeb677a8779caacbdd274aae819b/docs/src/test-configuration-js.md",
+                      "language":  "en",
+                      "version":  "commit f1b8838",
+                      "revision":  "f1b88380ff01eeb677a8779caacbdd274aae819b",
+                      "retrievedAt":  "2026-11-30",
+                      "sha256":  "d0784aaf5925958911b42eb1dd8a2c4f6148292d8260de97ec4ee1ba30720f41",
+                      "license":  "Apache-2.0",
+                      "licenseUrl":  "https://raw.githubusercontent.com/microsoft/playwright/f1b88380ff01eeb677a8779caacbdd274aae819b/LICENSE"
+                  }
+              ]
+}

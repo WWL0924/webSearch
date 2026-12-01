@@ -1,0 +1,42 @@
+﻿{
+    "key":  "java",
+    "repo":  "openjdk/jdk",
+    "pages":  [
+                  {
+                      "localPath":  "src/java.base/share/classes/java/lang/package-info.java",
+                      "originalUrl":  "https://raw.githubusercontent.com/openjdk/jdk/6c48f4ed707bf0b15f9b6098de30db8aae6fa40f/src/java.base/share/classes/java/lang/package-info.java",
+                      "sourceUrl":  "https://raw.githubusercontent.com/openjdk/jdk/6c48f4ed707bf0b15f9b6098de30db8aae6fa40f/src/java.base/share/classes/java/lang/package-info.java",
+                      "language":  "en",
+                      "version":  "JDK 25+36",
+                      "revision":  "6c48f4ed707bf0b15f9b6098de30db8aae6fa40f",
+                      "retrievedAt":  "2026-11-30",
+                      "sha256":  "7775f3c90ab2bdda874fea3d0d68cf9725878dbcb67bd84ed095e1d23ab8d9af",
+                      "license":  "GPL-2.0 with Classpath Exception; see LICENSE",
+                      "licenseUrl":  "https://raw.githubusercontent.com/openjdk/jdk/6c48f4ed707bf0b15f9b6098de30db8aae6fa40f/LICENSE"
+                  },
+                  {
+                      "localPath":  "src/java.base/share/classes/java/util/stream/package-info.java",
+                      "originalUrl":  "https://raw.githubusercontent.com/openjdk/jdk/6c48f4ed707bf0b15f9b6098de30db8aae6fa40f/src/java.base/share/classes/java/util/stream/package-info.java",
+                      "sourceUrl":  "https://raw.githubusercontent.com/openjdk/jdk/6c48f4ed707bf0b15f9b6098de30db8aae6fa40f/src/java.base/share/classes/java/util/stream/package-info.java",
+                      "language":  "en",
+                      "version":  "JDK 25+36",
+                      "revision":  "6c48f4ed707bf0b15f9b6098de30db8aae6fa40f",
+                      "retrievedAt":  "2026-11-30",
+                      "sha256":  "3f67de178bf6ed07a47002a9ea484385c22b204e821c5bb243ed4124dfc0581d",
+                      "license":  "GPL-2.0 with Classpath Exception; see LICENSE",
+                      "licenseUrl":  "https://raw.githubusercontent.com/openjdk/jdk/6c48f4ed707bf0b15f9b6098de30db8aae6fa40f/LICENSE"
+                  },
+                  {
+                      "localPath":  "src/java.base/share/classes/java/util/concurrent/package-info.java",
+                      "originalUrl":  "https://raw.githubusercontent.com/openjdk/jdk/6c48f4ed707bf0b15f9b6098de30db8aae6fa40f/src/java.base/share/classes/java/util/concurrent/package-info.java",
+                      "sourceUrl":  "https://raw.githubusercontent.com/openjdk/jdk/6c48f4ed707bf0b15f9b6098de30db8aae6fa40f/src/java.base/share/classes/java/util/concurrent/package-info.java",
+                      "language":  "en",
+                      "version":  "JDK 25+36",
+                      "revision":  "6c48f4ed707bf0b15f9b6098de30db8aae6fa40f",
+                      "retrievedAt":  "2026-11-30",
+                      "sha256":  "7b3ad2445e060266303505909000a03eb905b9884d334139e01cc388deb54bc4",
+                      "license":  "GPL-2.0 with Classpath Exception; see LICENSE",
+                      "licenseUrl":  "https://raw.githubusercontent.com/openjdk/jdk/6c48f4ed707bf0b15f9b6098de30db8aae6fa40f/LICENSE"
+                  }
+              ]
+}

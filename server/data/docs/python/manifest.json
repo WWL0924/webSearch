@@ -1,0 +1,42 @@
+﻿{
+    "key":  "python",
+    "repo":  "python/cpython",
+    "pages":  [
+                  {
+                      "localPath":  "Doc/tutorial/introduction.rst",
+                      "originalUrl":  "https://raw.githubusercontent.com/python/cpython/ebf955df7a89ed0c7968f79faec1de49f61ed7cb/Doc/tutorial/introduction.rst",
+                      "sourceUrl":  "https://raw.githubusercontent.com/python/cpython/ebf955df7a89ed0c7968f79faec1de49f61ed7cb/Doc/tutorial/introduction.rst",
+                      "language":  "en",
+                      "version":  "3.14.0",
+                      "revision":  "ebf955df7a89ed0c7968f79faec1de49f61ed7cb",
+                      "retrievedAt":  "2026-11-30",
+                      "sha256":  "82285dea19d4257d0bcbba2d963d7cca40eefcde256642b95bc0899948025ad0",
+                      "license":  "Python Software Foundation License",
+                      "licenseUrl":  "https://raw.githubusercontent.com/python/cpython/ebf955df7a89ed0c7968f79faec1de49f61ed7cb/LICENSE"
+                  },
+                  {
+                      "localPath":  "Doc/tutorial/controlflow.rst",
+                      "originalUrl":  "https://raw.githubusercontent.com/python/cpython/ebf955df7a89ed0c7968f79faec1de49f61ed7cb/Doc/tutorial/controlflow.rst",
+                      "sourceUrl":  "https://raw.githubusercontent.com/python/cpython/ebf955df7a89ed0c7968f79faec1de49f61ed7cb/Doc/tutorial/controlflow.rst",
+                      "language":  "en",
+                      "version":  "3.14.0",
+                      "revision":  "ebf955df7a89ed0c7968f79faec1de49f61ed7cb",
+                      "retrievedAt":  "2026-11-30",
+                      "sha256":  "4c6ec199adf8c583337c45216d9244aba4b68566b12491edc48068b10cbe0089",
+                      "license":  "Python Software Foundation License",
+                      "licenseUrl":  "https://raw.githubusercontent.com/python/cpython/ebf955df7a89ed0c7968f79faec1de49f61ed7cb/LICENSE"
+                  },
+                  {
+                      "localPath":  "Doc/library/asyncio.rst",
+                      "originalUrl":  "https://raw.githubusercontent.com/python/cpython/ebf955df7a89ed0c7968f79faec1de49f61ed7cb/Doc/library/asyncio.rst",
+                      "sourceUrl":  "https://raw.githubusercontent.com/python/cpython/ebf955df7a89ed0c7968f79faec1de49f61ed7cb/Doc/library/asyncio.rst",
+                      "language":  "en",
+                      "version":  "3.14.0",
+                      "revision":  "ebf955df7a89ed0c7968f79faec1de49f61ed7cb",
+                      "retrievedAt":  "2026-11-30",
+                      "sha256":  "890eb099e23297d3a049e6ad3f10a1cabbc9a034895a5026fd010cb696cecc52",
+                      "license":  "Python Software Foundation License",
+                      "licenseUrl":  "https://raw.githubusercontent.com/python/cpython/ebf955df7a89ed0c7968f79faec1de49f61ed7cb/LICENSE"
+                  }
+              ]
+}

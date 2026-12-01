@@ -5,6 +5,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import type { Chunk, IndexedChunk } from '../../types/rag.js'
 import officialSources from '../../config/officialSources.js'
+import { prepareOfficialDoc } from './prepareOfficialDoc.js'
 
 
 //文档列表
@@ -18,6 +19,10 @@ type ListType = {
   // 文档页面标题
   title: string,
   content: string
+  language?: string
+  version?: string
+  revision?: string
+  sourceUrl?: string
 }
 
 //代码块
@@ -99,7 +104,7 @@ function buildSectionId(source: string, filePath: string, sectionIndex: number) 
 // 判断文件是否是 Markdown 或 MDX 文件
 function isMarkdownFile(fileName: string) {
   let tip = path.extname(fileName)
-  if (tip === '.md' || tip === '.mdx') {
+  if (tip === '.md' || tip === '.mdx' || tip === '.rst' || tip === '.java' || tip === '.sgml') {
     return true
   }
 }
@@ -107,6 +112,10 @@ function isMarkdownFile(fileName: string) {
 // 递归遍历目录，返回符合条件的文档文件列表
 // currentDir 是当前扫描目录，rootDir 是相对路径计算的根目录
 function scanDocs(currentDir: string, rootDir: string, filePathRootDir: string = 'data/docs'): ListType[] {
+  const manifestPath = path.join(rootDir, 'manifest.json')
+  const manifest: { pages?: Array<{ localPath: string, sourceUrl: string, language: string, version: string, revision: string }> } =
+    fs.existsSync(manifestPath) ? JSON.parse(fs.readFileSync(manifestPath, 'utf8').replace(/^\uFEFF/, '')) : {}
+  const pages = new Map(manifest.pages?.map(page => [page.localPath.replace(/\\/g, '/'), page]) ?? [])
   // 读取当前目录下的所有文件和子目录
   let Dirent = fs.readdirSync(currentDir, { withFileTypes: true })
   let list = []
@@ -115,6 +124,9 @@ function scanDocs(currentDir: string, rootDir: string, filePathRootDir: string =
     // 如果是文件，并且后缀是 .md 或 .mdx，就加入文档列表
     if (item.isFile() && isMarkdownFile(item.name)) {
       let absPath = path.join(currentDir, item.name)
+      const relativeToSource = path.relative(rootDir, absPath).replace(/\\/g, '/')
+      const page = pages.get(relativeToSource)
+      if (manifest.pages && !page) continue
       // 保存文档的来源路径、绝对路径和相对路径
       list.push({
         // 文档根目录
@@ -124,7 +136,8 @@ function scanDocs(currentDir: string, rootDir: string, filePathRootDir: string =
         // 相对 rootDir 的文档路径
         filePath: path.relative(filePathRootDir, absPath),
         title: '',
-        content: ''
+        content: '',
+        ...(page ? { sourceUrl: page.sourceUrl, language: page.language, version: page.version, revision: page.revision } : {})
       })
     }
     if (item.isDirectory()) {
@@ -142,7 +155,7 @@ function scanDocs(currentDir: string, rootDir: string, filePathRootDir: string =
 function loadDocs(list: ListType[]): ListType[] {
   for (let item of list) {
     console.log('---------', item.absPath)
-    let content = fs.readFileSync(item.absPath, 'utf8')
+      let content = prepareOfficialDoc(fs.readFileSync(item.absPath, 'utf8'), item.filePath, item.source)
     item.title = extractPageTitle(content, item.filePath)
     item.content = content
   }
@@ -214,7 +227,10 @@ function cutDocs(lists: ListType[]): Chunk[] {
             filePath: list.filePath,
             title: list.title,
             section: sectionTitle,
-            sourceUrl: buildSourceUrl(list.source, list.filePath, 'data/docs'),
+            sourceUrl: list.sourceUrl ?? buildSourceUrl(list.source, list.filePath, 'data/docs'),
+            ...(list.language ? { language: list.language } : {}),
+            ...(list.version ? { version: list.version } : {}),
+            ...(list.revision ? { revision: list.revision } : {}),
             chunkIndex: fileChunkIndex,
             type: sectionChunk.type,
             length: sectionChunk.content.length,
@@ -226,6 +242,7 @@ function cutDocs(lists: ListType[]): Chunk[] {
 
       //这里保存代码块
       for (let codeBlock of codeBlocks) {
+        if (!codeBlock.content) continue
         // console.log('2-----代码块的chunks结构', {
         //   content: codeBlock.content,
 
@@ -247,7 +264,10 @@ function cutDocs(lists: ListType[]): Chunk[] {
             filePath: list.filePath,
             title: list.title,
             section: sectionTitle,
-            sourceUrl: buildSourceUrl(list.source, list.filePath, 'data/docs'),
+            sourceUrl: list.sourceUrl ?? buildSourceUrl(list.source, list.filePath, 'data/docs'),
+            ...(list.language ? { language: list.language } : {}),
+            ...(list.version ? { version: list.version } : {}),
+            ...(list.revision ? { revision: list.revision } : {}),
             chunkIndex: fileChunkIndex,
             type: 'code',
             lang: codeBlock.lang,
@@ -339,13 +359,15 @@ function splitByHeadings(content: string): SectionType[] {
     // 判断当前行是否是 Markdown 标题
 
     // 遇到新标题时，先保存上一个 section
-    if (/^#{1,6}\s+/.test(line) && currentLines.length > 0) {
+    if (/^#{1,6}\s+/.test(line)) {
       // 保存上一段内容，并保留换行结构
-      sections.push({
-        title: currentTitle,
-        content: currentLines.join('\n').trim(),
-        length: currentLines.length
-      })
+      if (currentLines.length > 0) {
+        sections.push({
+          title: currentTitle,
+          content: currentLines.join('\n').trim(),
+          length: currentLines.length
+        })
+      }
       // 开启新的 section
       // 保存新的标题文本
       currentTitle = line.replace(/^#{1,6}\s+/, '')

@@ -18,7 +18,7 @@ const client = new OpenAI({
 async function reportData(keyword: string, list: ragResultItemType[], codeResults: ragCodeResultItemType[], signal?: AbortSignal): Promise<Report> {
 
   const contentArr = list.map(item => {
-    return item.content
+    return `${item.content}\n语言：${item.language ?? '未标记'}\n来源：${item.sourceUrl}`
   })
 
   const prompt = `
@@ -41,6 +41,7 @@ ${contentArr.join('\n\n--- 上下文片段分隔线 ---\n\n')}
 7. sourceMarkdown：整理实际支持结论的上下文内容，使用 Markdown 列表；不要收录与结论无关的片段，也不要虚构来源信息。
 8. 必须只返回一个合法 JSON 对象，不要使用 Markdown 代码块，不要添加解释、前缀或后缀。
 9. JSON 必须包含且只能包含以下字段，所有字段值必须是字符串：
+10. 报告使用中文；依据英文资料时说明“依据英文官方文档整理”，不得称为官方中文文档。
 {
   "title": "简短的报告标题",
   "task": "用户原始问题",
@@ -67,7 +68,7 @@ ${contentArr.join('\n\n--- 上下文片段分隔线 ---\n\n')}
 
   //来源,list里不会再混入代码片段,不用过滤type
   res1.sourceMarkdown = list
-    .map(item => `- 文档：${item.title}\n  - 章节：${item.section}\n  - 原文：${item.content}\n  - 官方来源：${item.sourceUrl}`)
+    .map(item => `- 文档：${item.title}\n  - 章节：${item.section}\n  - 语言：${item.language === 'en' ? '英文官方原文' : item.language ?? '未标记'}\n  - 版本：${item.version ?? '未标记'}\n  - 原文：${item.content}\n  - 官方来源：${item.sourceUrl}`)
     .join('\n\n')
 
   //代码单独来自codeResults,和AIsummary保持同一套来源
@@ -76,9 +77,12 @@ ${contentArr.join('\n\n--- 上下文片段分隔线 ---\n\n')}
       const source = item.sourceUrl
         ? `[${item.title}](${item.sourceUrl})`
         : item.title
-      return `### ${item.title}\n\n- 官方来源：${source}\n\n\`\`\`${item.lang ?? ''}\n${item.content}\n\`\`\``
+      return `### ${item.title}\n\n- 语言：${item.language === 'en' ? '英文官方原文' : item.language ?? '未标记'}\n- 版本：${item.version ?? '未标记'}\n- 官方来源：${source}\n\n\`\`\`${item.lang ?? ''}\n${item.content}\n\`\`\``
     })
     .join('\n\n')
+  if ([...list, ...codeResults].some(item => item.language === 'en')) {
+    res1.conclusion = `依据英文官方文档整理。${res1.conclusion ?? ''}`
+  }
 
   //zod校验
   const result = Report.safeParse(res1)

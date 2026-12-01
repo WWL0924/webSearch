@@ -1,0 +1,54 @@
+﻿{
+    "key":  "langchain-js",
+    "repo":  "langchain-ai/docs",
+    "pages":  [
+                  {
+                      "localPath":  "src/oss/langchain/overview.mdx",
+                      "originalUrl":  "https://raw.githubusercontent.com/langchain-ai/docs/ba020fb8603ab6480628cad12ef7605a36f89f21/src/oss/langchain/overview.mdx",
+                      "sourceUrl":  "https://raw.githubusercontent.com/langchain-ai/docs/ba020fb8603ab6480628cad12ef7605a36f89f21/src/oss/langchain/overview.mdx",
+                      "language":  "en",
+                      "version":  "commit ba020fb",
+                      "revision":  "ba020fb8603ab6480628cad12ef7605a36f89f21",
+                      "retrievedAt":  "2026-11-30",
+                      "sha256":  "ced468a46c28159b594e657aa79411385adf78e0e0ec598b617a66250b4aae96",
+                      "license":  "MIT",
+                      "licenseUrl":  "https://raw.githubusercontent.com/langchain-ai/docs/ba020fb8603ab6480628cad12ef7605a36f89f21/LICENSE"
+                  },
+                  {
+                      "localPath":  "src/oss/langchain/models.mdx",
+                      "originalUrl":  "https://raw.githubusercontent.com/langchain-ai/docs/ba020fb8603ab6480628cad12ef7605a36f89f21/src/oss/langchain/models.mdx",
+                      "sourceUrl":  "https://raw.githubusercontent.com/langchain-ai/docs/ba020fb8603ab6480628cad12ef7605a36f89f21/src/oss/langchain/models.mdx",
+                      "language":  "en",
+                      "version":  "commit ba020fb",
+                      "revision":  "ba020fb8603ab6480628cad12ef7605a36f89f21",
+                      "retrievedAt":  "2026-11-30",
+                      "sha256":  "c558a732ecd6969f44432eb25573ac9f8ed33045a4c958bc78b99ec48ec20af5",
+                      "license":  "MIT",
+                      "licenseUrl":  "https://raw.githubusercontent.com/langchain-ai/docs/ba020fb8603ab6480628cad12ef7605a36f89f21/LICENSE"
+                  },
+                  {
+                      "localPath":  "src/oss/langchain/agents.mdx",
+                      "originalUrl":  "https://raw.githubusercontent.com/langchain-ai/docs/ba020fb8603ab6480628cad12ef7605a36f89f21/src/oss/langchain/agents.mdx",
+                      "sourceUrl":  "https://raw.githubusercontent.com/langchain-ai/docs/ba020fb8603ab6480628cad12ef7605a36f89f21/src/oss/langchain/agents.mdx",
+                      "language":  "en",
+                      "version":  "commit ba020fb",
+                      "revision":  "ba020fb8603ab6480628cad12ef7605a36f89f21",
+                      "retrievedAt":  "2026-11-30",
+                      "sha256":  "2477ef993b668bb625bc5c9cd02c5a6fb51ef8c5310aa3e522d315b20a9d4c33",
+                      "license":  "MIT",
+                      "licenseUrl":  "https://raw.githubusercontent.com/langchain-ai/docs/ba020fb8603ab6480628cad12ef7605a36f89f21/LICENSE"
+                  },
+                  {
+                      "localPath":  "src/oss/langchain/retrieval.mdx",
+                      "originalUrl":  "https://raw.githubusercontent.com/langchain-ai/docs/ba020fb8603ab6480628cad12ef7605a36f89f21/src/oss/langchain/retrieval.mdx",
+                      "sourceUrl":  "https://raw.githubusercontent.com/langchain-ai/docs/ba020fb8603ab6480628cad12ef7605a36f89f21/src/oss/langchain/retrieval.mdx",
+                      "language":  "en",
+                      "version":  "commit ba020fb",
+                      "revision":  "ba020fb8603ab6480628cad12ef7605a36f89f21",
+                      "retrievedAt":  "2026-11-30",
+                      "sha256":  "0af34fbbf7a056adb5c4bd540ad7ca3905e3812b957944a66c001c3fe20ea2e5",
+                      "license":  "MIT",
+                      "licenseUrl":  "https://raw.githubusercontent.com/langchain-ai/docs/ba020fb8603ab6480628cad12ef7605a36f89f21/LICENSE"
+                  }
+              ]
+}

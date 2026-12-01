@@ -14,6 +14,10 @@
     "typecheck": "tsc --noEmit",
     "check": "npm run test:unit && npm run typecheck",
     "indexDocs": "tsx src/scripts/rag/indexDocs.ts",
+    "import:node-docs": "node src/scripts/rag/importNodeDocs.mjs",
+    "index:node-docs": "tsx src/scripts/rag/indexNodeDocs.ts",
+    "chunk:official-sources": "tsx src/scripts/rag/chunkOfficialSources.ts",
+    "index:official-sources": "tsx src/scripts/rag/indexOfficialSources.ts",
     "checkChroma": "tsx src/scripts/check/checkChroma.ts",
     "clearChroma": "tsx src/scripts/clear/clearChroma.ts",
     "clearTest": "tsx src/scripts/clear/clearTest.ts"

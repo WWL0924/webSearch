@@ -25,6 +25,8 @@ function ChunkCard({ Chunk, index, isCode = false }: ChunkCardProps) {
           ? <a href={Chunk.sourceUrl} target="_blank" rel="noreferrer">{Chunk.sourceUrl}</a>
           : Chunk.source}</dd></div>
         <div><dt>类型</dt><dd>{isCode ? 'code' : 'text'}</dd></div>
+        {Chunk.language && <div><dt>语言</dt><dd>{Chunk.language === 'en' ? '英文原文' : Chunk.language}</dd></div>}
+        {Chunk.version && <div><dt>版本</dt><dd>{Chunk.version}</dd></div>}
       </dl>
       <div className="result-excerpt">
         <span>文本</span>

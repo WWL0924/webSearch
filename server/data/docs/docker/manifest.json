@@ -1,0 +1,42 @@
+﻿{
+    "key":  "docker",
+    "repo":  "docker/docs",
+    "pages":  [
+                  {
+                      "localPath":  "content/manuals/build/concepts/dockerfile.md",
+                      "originalUrl":  "https://raw.githubusercontent.com/docker/docs/082c747475901b4c79085935f01c1c3041919acd/content/manuals/build/concepts/dockerfile.md",
+                      "sourceUrl":  "https://raw.githubusercontent.com/docker/docs/082c747475901b4c79085935f01c1c3041919acd/content/manuals/build/concepts/dockerfile.md",
+                      "language":  "en",
+                      "version":  "commit 082c747",
+                      "revision":  "082c747475901b4c79085935f01c1c3041919acd",
+                      "retrievedAt":  "2026-11-30",
+                      "sha256":  "c76600c1c01b657756bcb3a1d109b78055ad4042ae5dd14f5b17f1c4388ccf85",
+                      "license":  "Apache-2.0",
+                      "licenseUrl":  "https://raw.githubusercontent.com/docker/docs/082c747475901b4c79085935f01c1c3041919acd/LICENSE"
+                  },
+                  {
+                      "localPath":  "content/manuals/build/concepts/overview.md",
+                      "originalUrl":  "https://raw.githubusercontent.com/docker/docs/082c747475901b4c79085935f01c1c3041919acd/content/manuals/build/concepts/overview.md",
+                      "sourceUrl":  "https://raw.githubusercontent.com/docker/docs/082c747475901b4c79085935f01c1c3041919acd/content/manuals/build/concepts/overview.md",
+                      "language":  "en",
+                      "version":  "commit 082c747",
+                      "revision":  "082c747475901b4c79085935f01c1c3041919acd",
+                      "retrievedAt":  "2026-11-30",
+                      "sha256":  "188097270c774c59bf819ed1e0fe05e5d26d76e1551acd216c05c19fafa26ef3",
+                      "license":  "Apache-2.0",
+                      "licenseUrl":  "https://raw.githubusercontent.com/docker/docs/082c747475901b4c79085935f01c1c3041919acd/LICENSE"
+                  },
+                  {
+                      "localPath":  "content/manuals/compose/intro/compose-application-model.md",
+                      "originalUrl":  "https://raw.githubusercontent.com/docker/docs/082c747475901b4c79085935f01c1c3041919acd/content/manuals/compose/intro/compose-application-model.md",
+                      "sourceUrl":  "https://raw.githubusercontent.com/docker/docs/082c747475901b4c79085935f01c1c3041919acd/content/manuals/compose/intro/compose-application-model.md",
+                      "language":  "en",
+                      "version":  "commit 082c747",
+                      "revision":  "082c747475901b4c79085935f01c1c3041919acd",
+                      "retrievedAt":  "2026-11-30",
+                      "sha256":  "a1bd285ce9ea4663d638488687662c7428422f9a7ef47dd0de5077be5506e9ae",
+                      "license":  "Apache-2.0",
+                      "licenseUrl":  "https://raw.githubusercontent.com/docker/docs/082c747475901b4c79085935f01c1c3041919acd/LICENSE"
+                  }
+              ]
+}

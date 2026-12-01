@@ -1,0 +1,54 @@
+﻿{
+    "key":  "rust",
+    "repo":  "rust-lang/book",
+    "pages":  [
+                  {
+                      "localPath":  "src/ch04-01-what-is-ownership.md",
+                      "originalUrl":  "https://raw.githubusercontent.com/rust-lang/book/c976903459e37407cfa6964530ea3469957b3549/src/ch04-01-what-is-ownership.md",
+                      "sourceUrl":  "https://raw.githubusercontent.com/rust-lang/book/c976903459e37407cfa6964530ea3469957b3549/src/ch04-01-what-is-ownership.md",
+                      "language":  "en",
+                      "version":  "commit c976903",
+                      "revision":  "c976903459e37407cfa6964530ea3469957b3549",
+                      "retrievedAt":  "2026-11-30",
+                      "sha256":  "873724c6862ad0cc447becf0e818eb39a324c5d4bfa26ef721286aae1941c0ba",
+                      "license":  "MIT OR Apache-2.0",
+                      "licenseUrl":  "https://raw.githubusercontent.com/rust-lang/book/c976903459e37407cfa6964530ea3469957b3549/LICENSE-MIT"
+                  },
+                  {
+                      "localPath":  "src/ch04-02-references-and-borrowing.md",
+                      "originalUrl":  "https://raw.githubusercontent.com/rust-lang/book/c976903459e37407cfa6964530ea3469957b3549/src/ch04-02-references-and-borrowing.md",
+                      "sourceUrl":  "https://raw.githubusercontent.com/rust-lang/book/c976903459e37407cfa6964530ea3469957b3549/src/ch04-02-references-and-borrowing.md",
+                      "language":  "en",
+                      "version":  "commit c976903",
+                      "revision":  "c976903459e37407cfa6964530ea3469957b3549",
+                      "retrievedAt":  "2026-11-30",
+                      "sha256":  "7d983eec6235630df6e85c7a5b4cfbdfc7c380c780f60774df65ba2fa1d05ca4",
+                      "license":  "MIT OR Apache-2.0",
+                      "licenseUrl":  "https://raw.githubusercontent.com/rust-lang/book/c976903459e37407cfa6964530ea3469957b3549/LICENSE-MIT"
+                  },
+                  {
+                      "localPath":  "src/ch09-02-recoverable-errors-with-result.md",
+                      "originalUrl":  "https://raw.githubusercontent.com/rust-lang/book/c976903459e37407cfa6964530ea3469957b3549/src/ch09-02-recoverable-errors-with-result.md",
+                      "sourceUrl":  "https://raw.githubusercontent.com/rust-lang/book/c976903459e37407cfa6964530ea3469957b3549/src/ch09-02-recoverable-errors-with-result.md",
+                      "language":  "en",
+                      "version":  "commit c976903",
+                      "revision":  "c976903459e37407cfa6964530ea3469957b3549",
+                      "retrievedAt":  "2026-11-30",
+                      "sha256":  "dab3e88d324cdde74cf96356c58a423747a5735ac6848d8d4592dc7c13637c62",
+                      "license":  "MIT OR Apache-2.0",
+                      "licenseUrl":  "https://raw.githubusercontent.com/rust-lang/book/c976903459e37407cfa6964530ea3469957b3549/LICENSE-MIT"
+                  },
+                  {
+                      "localPath":  "src/ch16-01-threads.md",
+                      "originalUrl":  "https://raw.githubusercontent.com/rust-lang/book/c976903459e37407cfa6964530ea3469957b3549/src/ch16-01-threads.md",
+                      "sourceUrl":  "https://raw.githubusercontent.com/rust-lang/book/c976903459e37407cfa6964530ea3469957b3549/src/ch16-01-threads.md",
+                      "language":  "en",
+                      "version":  "commit c976903",
+                      "revision":  "c976903459e37407cfa6964530ea3469957b3549",
+                      "retrievedAt":  "2026-11-30",
+                      "sha256":  "84d2e46991bce433f8d50c29479e36fd0c7f62e735758c8a096ab4e1ebe58fe7",
+                      "license":  "MIT OR Apache-2.0",
+                      "licenseUrl":  "https://raw.githubusercontent.com/rust-lang/book/c976903459e37407cfa6964530ea3469957b3549/LICENSE-MIT"
+                  }
+              ]
+}

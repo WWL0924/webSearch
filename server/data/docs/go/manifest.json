@@ -1,0 +1,42 @@
+﻿{
+    "key":  "go",
+    "repo":  "golang/website",
+    "pages":  [
+                  {
+                      "localPath":  "_content/doc/modules/developing.md",
+                      "originalUrl":  "https://raw.githubusercontent.com/golang/website/f9824da7097d4b1780b46fbda5409788a7b5679c/_content/doc/modules/developing.md",
+                      "sourceUrl":  "https://raw.githubusercontent.com/golang/website/f9824da7097d4b1780b46fbda5409788a7b5679c/_content/doc/modules/developing.md",
+                      "language":  "en",
+                      "version":  "commit f9824da",
+                      "revision":  "f9824da7097d4b1780b46fbda5409788a7b5679c",
+                      "retrievedAt":  "2026-11-30",
+                      "sha256":  "b536e09618906a025e579d4715c3218dd4cc32ba4b1a4554d8dd6e582a7f8ed8",
+                      "license":  "BSD-3-Clause",
+                      "licenseUrl":  "https://raw.githubusercontent.com/golang/website/f9824da7097d4b1780b46fbda5409788a7b5679c/LICENSE"
+                  },
+                  {
+                      "localPath":  "_content/doc/modules/managing-dependencies.md",
+                      "originalUrl":  "https://raw.githubusercontent.com/golang/website/f9824da7097d4b1780b46fbda5409788a7b5679c/_content/doc/modules/managing-dependencies.md",
+                      "sourceUrl":  "https://raw.githubusercontent.com/golang/website/f9824da7097d4b1780b46fbda5409788a7b5679c/_content/doc/modules/managing-dependencies.md",
+                      "language":  "en",
+                      "version":  "commit f9824da",
+                      "revision":  "f9824da7097d4b1780b46fbda5409788a7b5679c",
+                      "retrievedAt":  "2026-11-30",
+                      "sha256":  "0d0ba363e0214a23116f0d4e6e016968a31412674970839d0caa7957e17b1ee7",
+                      "license":  "BSD-3-Clause",
+                      "licenseUrl":  "https://raw.githubusercontent.com/golang/website/f9824da7097d4b1780b46fbda5409788a7b5679c/LICENSE"
+                  },
+                  {
+                      "localPath":  "_content/doc/tutorial/database-access.md",
+                      "originalUrl":  "https://raw.githubusercontent.com/golang/website/f9824da7097d4b1780b46fbda5409788a7b5679c/_content/doc/tutorial/database-access.md",
+                      "sourceUrl":  "https://raw.githubusercontent.com/golang/website/f9824da7097d4b1780b46fbda5409788a7b5679c/_content/doc/tutorial/database-access.md",
+                      "language":  "en",
+                      "version":  "commit f9824da",
+                      "revision":  "f9824da7097d4b1780b46fbda5409788a7b5679c",
+                      "retrievedAt":  "2026-11-30",
+                      "sha256":  "006b82bedadb9fbf37ab24e3e7e09ae8f86abc8870d0b1df45e67b4d6ea337e1",
+                      "license":  "BSD-3-Clause",
+                      "licenseUrl":  "https://raw.githubusercontent.com/golang/website/f9824da7097d4b1780b46fbda5409788a7b5679c/LICENSE"
+                  }
+              ]
+}

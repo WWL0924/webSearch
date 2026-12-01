@@ -84,3 +84,15 @@ test('模型流中止后停止转发且不重复结束响应', async t => {
   assert.deepEqual(writes, ['首段'])
   assert.equal(getEndCount(), 0)
 })
+
+test('英文原文回答追加来源声明和实际引用链接', async t => {
+  const { response, writes } = makeResponse()
+  t.mock.method(Responses.prototype, 'create', async () => (async function* () {
+    yield { type: 'response.output_text.delta', delta: 'ESM 使用 import。' }
+  })() as never)
+  t.mock.method(console, 'log', () => {})
+  const sourceUrl = 'https://raw.githubusercontent.com/nodejs/node/v24.11.1/doc/api/esm.md'
+  await AIsummary('Node.js ESM', [{ content: 'import', source: 'nodejs', title: 'ESM', section: 'Overview', sourceUrl, language: 'en', version: 'v24.11.1' }], [], response, new AbortController().signal)
+  assert.match(writes.join(''), /依据英文官方文档整理/)
+  assert.match(writes.join(''), /v24\.11\.1\/doc\/api\/esm\.md/)
+})

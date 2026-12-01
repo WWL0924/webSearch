@@ -74,6 +74,21 @@ test('未命中距离阈值时返回无内容结果', async t => {
   assert.deepEqual(await retrieve([0.1], 'React'), { noContent: true, resultList: [] })
 })
 
+test('候选片段未达到相关性过滤阈值时不返回无依据结果', async t => {
+  const collection = {
+    query: async () => makeQueryResult([
+      { id: 'weak', content: '相近但不足以支持结论', distance: 0.9 }
+    ])
+  }
+  t.mock.method(client, 'getOrCreateCollection', async () => collection as never)
+  t.mock.method(console, 'log', () => {})
+
+  assert.deepEqual(await retrieve([0.1], 'Node.js', ['data\\docs\\nodejs']), {
+    noContent: true,
+    resultList: []
+  })
+})
+
 test('Chroma 查询异常映射为可重试的 AgentError', async t => {
   t.mock.method(client, 'getOrCreateCollection', async () => {
     throw new Error('private database detail')
