@@ -24,7 +24,10 @@ export const ragResultItemSchema = z.object({
   sourceUrl: z.string(),
   score: z.number(),
   source: z.string(),
-  section: z.string()
+  section: z.string(),
+  language: z.string().optional(),
+  version: z.string().optional(),
+  revision: z.string().optional()
 })
 
 export const ragCodeResultItemSchema = z.object({
@@ -32,7 +35,10 @@ export const ragCodeResultItemSchema = z.object({
   title: z.string(),
   sourceUrl: z.string(),
   source: z.string(),
-  lang: z.string().optional()
+  lang: z.string().optional(),
+  language: z.string().optional(),
+  version: z.string().optional(),
+  revision: z.string().optional()
 })
 
 export const ragSearchOutputSchema = z.object({

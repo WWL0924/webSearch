@@ -210,8 +210,8 @@ export async function* runAgent(
       {
         messages: [
           new SystemMessage(options.ismd
-            ? '用户已选择生成 Markdown 报告。请先检索资料，有可用资料后调用 createMarkdown 生成报告，再给出最终回答；若无法获取资料或生成失败，请说明原因。'
-            : '用户未选择生成 Markdown 报告。请直接回答问题，不生成报告文件。'),
+            ? '用户已选择生成 Markdown 报告。请先检索资料，有可用资料后调用 createMarkdown 生成报告，再给出最终回答；若无法获取资料或生成失败，请说明原因。回答使用中文；引用 language 为 en 的检索片段时，明确标注“依据英文官方文档整理”，并附实际使用的 sourceUrl。'
+            : '用户未选择生成 Markdown 报告。请直接回答问题，不生成报告文件。回答使用中文；引用 language 为 en 的检索片段时，明确标注“依据英文官方文档整理”，并附实际使用的 sourceUrl。'),
           new HumanMessage(question)
         ],
         sources,

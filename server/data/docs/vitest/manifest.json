@@ -1,0 +1,42 @@
+﻿{
+    "key":  "vitest",
+    "repo":  "vitest-dev/vitest",
+    "pages":  [
+                  {
+                      "localPath":  "docs/guide/index.md",
+                      "originalUrl":  "https://raw.githubusercontent.com/vitest-dev/vitest/bd476b8da294375e51e158ac219f50d6d958b072/docs/guide/index.md",
+                      "sourceUrl":  "https://raw.githubusercontent.com/vitest-dev/vitest/bd476b8da294375e51e158ac219f50d6d958b072/docs/guide/index.md",
+                      "language":  "en",
+                      "version":  "commit bd476b8",
+                      "revision":  "bd476b8da294375e51e158ac219f50d6d958b072",
+                      "retrievedAt":  "2026-11-30",
+                      "sha256":  "1bd3de04974b5c03b31e603755dee6600a2a4ccdfbf578f13811ce611b755988",
+                      "license":  "MIT",
+                      "licenseUrl":  "https://raw.githubusercontent.com/vitest-dev/vitest/bd476b8da294375e51e158ac219f50d6d958b072/LICENSE"
+                  },
+                  {
+                      "localPath":  "docs/guide/features.md",
+                      "originalUrl":  "https://raw.githubusercontent.com/vitest-dev/vitest/bd476b8da294375e51e158ac219f50d6d958b072/docs/guide/features.md",
+                      "sourceUrl":  "https://raw.githubusercontent.com/vitest-dev/vitest/bd476b8da294375e51e158ac219f50d6d958b072/docs/guide/features.md",
+                      "language":  "en",
+                      "version":  "commit bd476b8",
+                      "revision":  "bd476b8da294375e51e158ac219f50d6d958b072",
+                      "retrievedAt":  "2026-11-30",
+                      "sha256":  "bbee1b16afb1fe87d9321f112cc609e5561ac2d3719111dfa2fc9bfd23254950",
+                      "license":  "MIT",
+                      "licenseUrl":  "https://raw.githubusercontent.com/vitest-dev/vitest/bd476b8da294375e51e158ac219f50d6d958b072/LICENSE"
+                  },
+                  {
+                      "localPath":  "docs/guide/mocking.md",
+                      "originalUrl":  "https://raw.githubusercontent.com/vitest-dev/vitest/bd476b8da294375e51e158ac219f50d6d958b072/docs/guide/mocking.md",
+                      "sourceUrl":  "https://raw.githubusercontent.com/vitest-dev/vitest/bd476b8da294375e51e158ac219f50d6d958b072/docs/guide/mocking.md",
+                      "language":  "en",
+                      "version":  "commit bd476b8",
+                      "revision":  "bd476b8da294375e51e158ac219f50d6d958b072",
+                      "retrievedAt":  "2026-11-30",
+                      "sha256":  "3a255eabe4049ef1961c3ffd1e2db9aa647463f7f7d9a5f430554f9f02cc2292",
+                      "license":  "MIT",
+                      "licenseUrl":  "https://raw.githubusercontent.com/vitest-dev/vitest/bd476b8da294375e51e158ac219f50d6d958b072/LICENSE"
+                  }
+              ]
+}

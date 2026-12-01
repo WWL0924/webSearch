@@ -29,7 +29,8 @@ async function indexDocs() {
     'data\\docs\\openai-agents-js',
     'data\\docs\\fastapi',
     'data\\docs\\k8s',
-    'data\\docs\\typescript'
+    'data\\docs\\typescript',
+    'data\\docs\\nodejs'
   ]
 
   // 读取文档、清洗内容，并切成 chunks

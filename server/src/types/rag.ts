@@ -39,6 +39,9 @@ type SearchResultItem = {
   type: string
   parentSectionId: string
   lang?: string
+  language?: string
+  version?: string
+  revision?: string
   distances: number
   rankScore: number
 }
@@ -55,6 +58,9 @@ type ChunkMetadata = {
   length: number
   parentSectionId: string
   lang?: string
+  language?: string
+  version?: string
+  revision?: string
 }
 
 

@@ -104,7 +104,10 @@ async function ragSearch(ragseatchInput: ragSearchInputType, signal?: AbortSigna
     sourceUrl: item.sourceUrl,
     score: item.rankScore,
     source: item.source,
-    section: item.section
+    section: item.section,
+    language: item.language,
+    version: item.version,
+    revision: item.revision
   }))
 
   const filteredCodeResults = codeResults.map(item => ({
@@ -112,7 +115,10 @@ async function ragSearch(ragseatchInput: ragSearchInputType, signal?: AbortSigna
     title: item.title,
     sourceUrl: item.sourceUrl,
     source: item.source,
-    lang: item.lang
+    lang: item.lang,
+    language: item.language,
+    version: item.version,
+    revision: item.revision
   }))
 
   console.log('*******ragsearch返回的结构',

@@ -1,0 +1,89 @@
+{
+  "key": "nodejs",
+  "pages": [
+    {
+      "localPath": "esm.md",
+      "originalUrl": "https://raw.githubusercontent.com/nodejs/node/v24.11.1/doc/api/esm.md",
+      "sourceUrl": "https://raw.githubusercontent.com/nodejs/node/v24.11.1/doc/api/esm.md",
+      "language": "en",
+      "version": "v24.11.1",
+      "revision": "v24.11.1",
+      "retrievedAt": "2026-11-30",
+      "sha256": "8c4795393b8cb32a09d0991f35ab72b8281b8f71e509860a3ba051e5c9eea93a",
+      "license": "MIT",
+      "licenseUrl": "https://raw.githubusercontent.com/nodejs/node/v24.11.1/LICENSE"
+    },
+    {
+      "localPath": "modules.md",
+      "originalUrl": "https://raw.githubusercontent.com/nodejs/node/v24.11.1/doc/api/modules.md",
+      "sourceUrl": "https://raw.githubusercontent.com/nodejs/node/v24.11.1/doc/api/modules.md",
+      "language": "en",
+      "version": "v24.11.1",
+      "revision": "v24.11.1",
+      "retrievedAt": "2026-11-30",
+      "sha256": "4a58397dfc03ff5822c5fdbdfdceb96dc5ec95fdea3cace280efd61440d0d8fd",
+      "license": "MIT",
+      "licenseUrl": "https://raw.githubusercontent.com/nodejs/node/v24.11.1/LICENSE"
+    },
+    {
+      "localPath": "fs.md",
+      "originalUrl": "https://raw.githubusercontent.com/nodejs/node/v24.11.1/doc/api/fs.md",
+      "sourceUrl": "https://raw.githubusercontent.com/nodejs/node/v24.11.1/doc/api/fs.md",
+      "language": "en",
+      "version": "v24.11.1",
+      "revision": "v24.11.1",
+      "retrievedAt": "2026-11-30",
+      "sha256": "43bd11ce29026f94e3ff966ef565195e170dd67bb97a07ef22560c0d3d11ecb5",
+      "license": "MIT",
+      "licenseUrl": "https://raw.githubusercontent.com/nodejs/node/v24.11.1/LICENSE"
+    },
+    {
+      "localPath": "http.md",
+      "originalUrl": "https://raw.githubusercontent.com/nodejs/node/v24.11.1/doc/api/http.md",
+      "sourceUrl": "https://raw.githubusercontent.com/nodejs/node/v24.11.1/doc/api/http.md",
+      "language": "en",
+      "version": "v24.11.1",
+      "revision": "v24.11.1",
+      "retrievedAt": "2026-11-30",
+      "sha256": "350fd0bca689a4676306b771466a6d076f0b7e600616ec6c02aef035fdb7d95b",
+      "license": "MIT",
+      "licenseUrl": "https://raw.githubusercontent.com/nodejs/node/v24.11.1/LICENSE"
+    },
+    {
+      "localPath": "stream.md",
+      "originalUrl": "https://raw.githubusercontent.com/nodejs/node/v24.11.1/doc/api/stream.md",
+      "sourceUrl": "https://raw.githubusercontent.com/nodejs/node/v24.11.1/doc/api/stream.md",
+      "language": "en",
+      "version": "v24.11.1",
+      "revision": "v24.11.1",
+      "retrievedAt": "2026-11-30",
+      "sha256": "8eda90508f858066eba5bbbce6b96e10dc0ac9141774a9bcac9418e69632d621",
+      "license": "MIT",
+      "licenseUrl": "https://raw.githubusercontent.com/nodejs/node/v24.11.1/LICENSE"
+    },
+    {
+      "localPath": "test.md",
+      "originalUrl": "https://raw.githubusercontent.com/nodejs/node/v24.11.1/doc/api/test.md",
+      "sourceUrl": "https://raw.githubusercontent.com/nodejs/node/v24.11.1/doc/api/test.md",
+      "language": "en",
+      "version": "v24.11.1",
+      "revision": "v24.11.1",
+      "retrievedAt": "2026-11-30",
+      "sha256": "bd891214683120593cefb853541f08d3dbd1ff36e26f3032da49823845a9139e",
+      "license": "MIT",
+      "licenseUrl": "https://raw.githubusercontent.com/nodejs/node/v24.11.1/LICENSE"
+    },
+    {
+      "localPath": "timers.md",
+      "originalUrl": "https://raw.githubusercontent.com/nodejs/node/v24.11.1/doc/api/timers.md",
+      "sourceUrl": "https://raw.githubusercontent.com/nodejs/node/v24.11.1/doc/api/timers.md",
+      "language": "en",
+      "version": "v24.11.1",
+      "revision": "v24.11.1",
+      "retrievedAt": "2026-11-30",
+      "sha256": "611c3c91e5689f457a22153ed1146674d19f906af9020be2d2c094f331d9f482",
+      "license": "MIT",
+      "licenseUrl": "https://raw.githubusercontent.com/nodejs/node/v24.11.1/LICENSE"
+    }
+  ]
+}

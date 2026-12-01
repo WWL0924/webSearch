@@ -1,0 +1,42 @@
+﻿{
+    "key":  "postgresql",
+    "repo":  "postgres/postgres",
+    "pages":  [
+                  {
+                      "localPath":  "doc/src/sgml/indices.sgml",
+                      "originalUrl":  "https://raw.githubusercontent.com/postgres/postgres/REL_18_1/doc/src/sgml/indices.sgml",
+                      "sourceUrl":  "https://raw.githubusercontent.com/postgres/postgres/REL_18_1/doc/src/sgml/indices.sgml",
+                      "language":  "en",
+                      "version":  "18.1",
+                      "revision":  "REL_18_1",
+                      "retrievedAt":  "2026-11-30",
+                      "sha256":  "b2d3d4be58abced7e88b6dd4feaca47585ef862f6c909efb089624c6ed1f422a",
+                      "license":  "PostgreSQL License",
+                      "licenseUrl":  "https://raw.githubusercontent.com/postgres/postgres/REL_18_1/COPYRIGHT"
+                  },
+                  {
+                      "localPath":  "doc/src/sgml/mvcc.sgml",
+                      "originalUrl":  "https://raw.githubusercontent.com/postgres/postgres/REL_18_1/doc/src/sgml/mvcc.sgml",
+                      "sourceUrl":  "https://raw.githubusercontent.com/postgres/postgres/REL_18_1/doc/src/sgml/mvcc.sgml",
+                      "language":  "en",
+                      "version":  "18.1",
+                      "revision":  "REL_18_1",
+                      "retrievedAt":  "2026-11-30",
+                      "sha256":  "4b7bf77ee0af4b86052330ff2421d567df3604b75fe7d4f522bec84fdea87340",
+                      "license":  "PostgreSQL License",
+                      "licenseUrl":  "https://raw.githubusercontent.com/postgres/postgres/REL_18_1/COPYRIGHT"
+                  },
+                  {
+                      "localPath":  "doc/src/sgml/perform.sgml",
+                      "originalUrl":  "https://raw.githubusercontent.com/postgres/postgres/REL_18_1/doc/src/sgml/perform.sgml",
+                      "sourceUrl":  "https://raw.githubusercontent.com/postgres/postgres/REL_18_1/doc/src/sgml/perform.sgml",
+                      "language":  "en",
+                      "version":  "18.1",
+                      "revision":  "REL_18_1",
+                      "retrievedAt":  "2026-11-30",
+                      "sha256":  "2de79e1797c6bb34cd71de600db358bc7a91f9b6ab2fa161f43c124bbcd2d9ea",
+                      "license":  "PostgreSQL License",
+                      "licenseUrl":  "https://raw.githubusercontent.com/postgres/postgres/REL_18_1/COPYRIGHT"
+                  }
+              ]
+}

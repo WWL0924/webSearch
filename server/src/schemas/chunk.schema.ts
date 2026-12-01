@@ -15,6 +15,9 @@ export const chunkSchema = z.object({
   type: z.string().optional(),
   parentSectionId: z.string().optional(),
   lang: z.string().optional(),
+  language: z.string().optional(),
+  version: z.string().optional(),
+  revision: z.string().optional(),
   //只有检索输出带,前端排序/展示用,总结侧不传
   distances: z.number().optional(),
   rankScore: z.number().optional(),

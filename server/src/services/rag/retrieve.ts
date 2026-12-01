@@ -141,6 +141,9 @@ async function retrieve(
       type: metadata.type,
       parentSectionId: metadata.parentSectionId,
       ...(typeof metadata.lang === 'string' ? { lang: metadata.lang } : {}),
+      ...(typeof metadata.language === 'string' ? { language: metadata.language } : {}),
+      ...(typeof metadata.version === 'string' ? { version: metadata.version } : {}),
+      ...(typeof metadata.revision === 'string' ? { revision: metadata.revision } : {}),
       distances: distancesTips,
       rankScore: distancesTips
     })
@@ -224,11 +227,12 @@ async function retrieve(
 
 
     //去重路径后为空,返回相近的前三条
+    // 相关性过滤后没有片段时明确返回无内容，避免用相近但不可靠的片段回答。
     if (uniqueFiles.length === 0) {
       console.log('过滤后为空,返回相近的前三条', uniqueFiles.length)
       return {
-        noContent: false,
-        resultList: res.slice(0, RAG_CONFIG.fallbackLimit)
+        noContent: true,
+        resultList: []
       }
     }
     //否则返回前10条
@@ -313,6 +317,9 @@ async function retrieveCodeBySections({ parentSectionIds, sources = [] }: CodeRe
       type: metadata.type,
       parentSectionId: metadata.parentSectionId,
       ...(typeof metadata.lang === 'string' ? { lang: metadata.lang } : {}),
+      ...(typeof metadata.language === 'string' ? { language: metadata.language } : {}),
+      ...(typeof metadata.version === 'string' ? { version: metadata.version } : {}),
+      ...(typeof metadata.revision === 'string' ? { revision: metadata.revision } : {}),
       distances: 0,
       rankScore: 0
     }]

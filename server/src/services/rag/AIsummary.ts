@@ -32,12 +32,14 @@ async function AIsummary(keyword: KeywordType, list: chunkListType, codeResults:
     return `\`\`\`${item.lang ?? ''}\n${item.content}\n\`\`\``
   })
   console.log('$$$$有代码结果', codeArr)
+  const englishSources = [...list, ...(codeResults ?? [])].filter(item => item.language === 'en')
+  const sourceContext = list.map(item => `${item.content}\n来源：${item.sourceUrl}\n语言：${item.language ?? '未标记'}`).join('\n\n')
 
   const prompt = `
 # 用户问题
 ${keyword}
 # 相关上下文
-${contentArr}
+${sourceContext}
 ${codeArr.length > 0 ? `# 相关代码示例\n${codeArr.join('\n\n')}\n` : ''}
 # 任务要求
 请根据上面的上下文回答用户问题。
@@ -48,6 +50,7 @@ ${codeArr.length > 0 ? `# 相关代码示例\n${codeArr.join('\n\n')}\n` : ''}
 3. 回答要简洁准确。
 4. 不要输出与问题无关的内容。
 5. 如果相关代码示例对回答有帮助，可结合代码说明用法；无关则忽略。
+6. 回答使用中文；引用英文来源时明确标注“依据英文官方文档整理”，并附实际依据的官方链接。
 `
   //如果传的是空数组,直接返回
   if (list.length === 0) {
@@ -85,6 +88,10 @@ ${codeArr.length > 0 ? `# 相关代码示例\n${codeArr.join('\n\n')}\n` : ''}
   if (signal.aborted || res.destroyed) return
 
   console.log('结束流式传输')
+  if (englishSources.length > 0) {
+    const urls = [...new Set(englishSources.map(item => item.sourceUrl).filter(Boolean))]
+    res.write(`\n\n依据英文官方文档整理：${urls.join('、')}`)
+  }
   //最后结束
   res.end();
 }

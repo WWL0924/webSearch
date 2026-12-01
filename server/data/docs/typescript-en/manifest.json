@@ -1,0 +1,30 @@
+﻿{
+    "key":  "typescript-en",
+    "repo":  "microsoft/TypeScript-Website",
+    "pages":  [
+                  {
+                      "localPath":  "packages/documentation/copy/en/handbook-v2/Modules.md",
+                      "originalUrl":  "https://raw.githubusercontent.com/microsoft/TypeScript-Website/bfee36f956e2f15cc48b5a10516dfd857a1607ba/packages/documentation/copy/en/handbook-v2/Modules.md",
+                      "sourceUrl":  "https://raw.githubusercontent.com/microsoft/TypeScript-Website/bfee36f956e2f15cc48b5a10516dfd857a1607ba/packages/documentation/copy/en/handbook-v2/Modules.md",
+                      "language":  "en",
+                      "version":  "commit bfee36f",
+                      "revision":  "bfee36f956e2f15cc48b5a10516dfd857a1607ba",
+                      "retrievedAt":  "2026-11-30",
+                      "sha256":  "48f0dfae0434b357c5bcef7aae3b29b37b3fce0f8d3ac4480cf0d5e2aa14ef2a",
+                      "license":  "MIT",
+                      "licenseUrl":  "https://raw.githubusercontent.com/microsoft/TypeScript-Website/bfee36f956e2f15cc48b5a10516dfd857a1607ba/LICENSE"
+                  },
+                  {
+                      "localPath":  "packages/documentation/copy/en/handbook-v2/Narrowing.md",
+                      "originalUrl":  "https://raw.githubusercontent.com/microsoft/TypeScript-Website/bfee36f956e2f15cc48b5a10516dfd857a1607ba/packages/documentation/copy/en/handbook-v2/Narrowing.md",
+                      "sourceUrl":  "https://raw.githubusercontent.com/microsoft/TypeScript-Website/bfee36f956e2f15cc48b5a10516dfd857a1607ba/packages/documentation/copy/en/handbook-v2/Narrowing.md",
+                      "language":  "en",
+                      "version":  "commit bfee36f",
+                      "revision":  "bfee36f956e2f15cc48b5a10516dfd857a1607ba",
+                      "retrievedAt":  "2026-11-30",
+                      "sha256":  "038b0a915c4b2e56a436e1a7115fd175096b63e165ae6e3c91c22429aca58c84",
+                      "license":  "MIT",
+                      "licenseUrl":  "https://raw.githubusercontent.com/microsoft/TypeScript-Website/bfee36f956e2f15cc48b5a10516dfd857a1607ba/LICENSE"
+                  }
+              ]
+}
