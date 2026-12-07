@@ -12,6 +12,7 @@ import { env } from "../config/env";
 import type { RunnableConfig } from "@langchain/core/runnables";
 import { AgentError } from "./errors";
 import { getRetryable } from "@langchain/core/errors";
+import { getToolRetryDecision } from "./toolErrors";
 
 //模型实际输入数
 const limitToken = 16000
@@ -28,22 +29,38 @@ const baseModel = new ChatOpenAI({
     // baseURL: "https://dashscope.aliyuncs.com",//测试错误
   },
 });
-const model = baseModel.bindTools(langgraphTools); //让模型知道哪些工具可以调用
-const answerModel = baseModel.bindTools(langgraphTools.filter(tool => tool.name !== 'createMarkdown'));
-
 //模型节点：调用 LLM，返回决策（回答或工具调用）
 const LLMNode = async (state: typeof AgentState.State, config: RunnableConfig) => {
   //通过不同权限控制两种任务模式
-  const activeModel = state.ismd ? model : answerModel;
+  const retryDecision = getToolRetryDecision(state.messages)
+  const allowTools = retryDecision !== 'fixed'//工具调用
 
   try {
     //限制模型实际输入量
     const messages = state.messages
     let inputMessage = messages
-    const activeTools = state.ismd
+
+    const taskTools = state.ismd
       ? langgraphTools
       : langgraphTools.filter(tool => tool.name !== 'createMarkdown')
+
+    //当前允许使用的工具
+    const activeTools = allowTools ? taskTools : []
+
+    //允许使用的工具转换成 OpenAI 工具定义格式
     const toolDefinitions = activeTools.map(tool => convertToOpenAITool(tool))
+    const activeModel = baseModel.bindTools(activeTools)
+
+    if (retryDecision !== 'none') {
+      const retryInstruction = retryDecision === 'llm'
+        ? '最近一次工具返回了可由 Agent 修正的错误。请判断是否值得重试；只有在能通过调整工具参数或调用方式解决时才重试，最多重试一次，否则直接说明原因。'
+        : '最近一次工具错误由程序规则判定不可重试。不要再调用任何工具，基于已有信息向用户说明失败原因。'
+      inputMessage = [
+        messages[0]!,
+        new SystemMessage(retryInstruction),
+        ...messages.slice(1),
+      ]
+    }
 
     //对整个message的token量进行估算
     const estimateInputTokens = async (candidate: typeof messages) => {
@@ -107,6 +124,7 @@ const LLMNode = async (state: typeof AgentState.State, config: RunnableConfig) =
       throw new AgentError('CONTEXT_LIMIT_EXCEEDED', '本次问题涉及内容较多，单次分析超出容量。请拆成几个小问题分别提问，或缩小技术范围后重试。', false)
     }
 
+    //发送给llm
     config.signal?.throwIfAborted()
     const response = await activeModel.invoke(inputMessage, config.signal ? { signal: config.signal } : {});
     console.log('llm返回信息')
